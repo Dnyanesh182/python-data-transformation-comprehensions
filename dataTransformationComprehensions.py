@@ -1,15 +1,17 @@
-# UC8 – Convert List Data into Dictionary Mapping
+# UC9 – Aggregate Data (Sum / Average) using Comprehension
 
 dataset = [
-    {"id": 1, "name": "Alice", "age": 25, "salary": 50000},
-    {"id": 2, "name": "Bob", "age": 30, "salary": 60000},
-    {"id": 3, "name": "Charlie", "age": 28, "salary": 55000}
+    {"id": 1, "name": "Alice", "salary": 50000},
+    {"id": 2, "name": "Bob", "salary": 60000},
+    {"id": 3, "name": "Charlie", "salary": 55000},
+    {"id": 4, "name": "David", "salary": 65000}
 ]
 
-# Convert list dataset to dictionary mapping by id
-data_mapping = {record["id"]: record for record in dataset}
+# Extract salary values using list comprehension
+salaries = [record["salary"] for record in dataset]
 
-print("Dictionary Mapping by ID:")
+total_salary = sum(salaries)
+average_salary = total_salary / len(salaries)
 
-for key, value in data_mapping.items():
-    print(key, ":", value)
+print("Total Salary:", total_salary)
+print("Average Salary:", average_salary)
