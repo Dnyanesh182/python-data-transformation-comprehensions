@@ -1,22 +1,22 @@
-# UC6 – Create New Derived Fields from Existing Data
+# UC7 – Group Data Based on a Key using Dictionary Comprehension
 
 dataset = [
-    {"id": 1, "name": "Alice", "age": 25, "salary": 50000},
-    {"id": 2, "name": "Bob", "age": 30, "salary": 60000},
-    {"id": 3, "name": "Charlie", "age": 28, "salary": 55000}
+    {"id": 1, "name": "Alice", "department": "HR", "salary": 50000},
+    {"id": 2, "name": "Bob", "department": "IT", "salary": 60000},
+    {"id": 3, "name": "Charlie", "department": "HR", "salary": 55000},
+    {"id": 4, "name": "David", "department": "IT", "salary": 65000}
 ]
 
-# Create derived fields
-updated_dataset = [
-    {
-        **record,
-        "annual_salary": record["salary"] * 12,
-        "tax": record["salary"] * 0.10
-    }
-    for record in dataset
-]
+# Get unique departments
+departments = {record["department"] for record in dataset}
 
-print("Dataset with Derived Fields:")
+# Group dataset by department
+grouped_data = {
+    dept: [record for record in dataset if record["department"] == dept]
+    for dept in departments
+}
 
-for record in updated_dataset:
-    print(record)
+print("Grouped Data by Department:")
+
+for dept, employees in grouped_data.items():
+    print(dept, ":", employees)
