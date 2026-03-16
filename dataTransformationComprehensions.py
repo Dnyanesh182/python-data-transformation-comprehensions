@@ -1,4 +1,4 @@
-# UC2 – Filter Records Based on Condition using List Comprehension
+# UC3 – Transform Dataset Fields using List Comprehension
 
 dataset = [
     {"id": 1, "name": "Alice", "age": 25, "salary": 50000},
@@ -7,10 +7,18 @@ dataset = [
     {"id": 4, "name": "David", "age": 35, "salary": 65000}
 ]
 
-# Filter employees with salary > 55000
-filtered_records = [record for record in dataset if record["salary"] > 55000]
+# Transform dataset fields
+transformed_dataset = [
+    {
+        "id": record["id"],
+        "name": record["name"].upper(),
+        "age": record["age"],
+        "salary": record["salary"] * 1.10
+    }
+    for record in dataset
+]
 
-print("Filtered Records (Salary > 55000):")
+print("Transformed Dataset:")
 
-for record in filtered_records:
+for record in transformed_dataset:
     print(record)
