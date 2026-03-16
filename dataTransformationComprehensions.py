@@ -1,4 +1,4 @@
-# UC1 – Load Raw Dataset into List of Dictionaries
+# UC2 – Filter Records Based on Condition using List Comprehension
 
 dataset = [
     {"id": 1, "name": "Alice", "age": 25, "salary": 50000},
@@ -7,7 +7,10 @@ dataset = [
     {"id": 4, "name": "David", "age": 35, "salary": 65000}
 ]
 
-print("Raw Dataset:")
+# Filter employees with salary > 55000
+filtered_records = [record for record in dataset if record["salary"] > 55000]
 
-for record in dataset:
+print("Filtered Records (Salary > 55000):")
+
+for record in filtered_records:
     print(record)
