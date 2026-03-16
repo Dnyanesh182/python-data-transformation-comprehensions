@@ -1,4 +1,4 @@
-# UC3 – Transform Dataset Fields using List Comprehension
+# UC4 – Extract Specific Columns from Dataset
 
 dataset = [
     {"id": 1, "name": "Alice", "age": 25, "salary": 50000},
@@ -7,18 +7,13 @@ dataset = [
     {"id": 4, "name": "David", "age": 35, "salary": 65000}
 ]
 
-# Transform dataset fields
-transformed_dataset = [
-    {
-        "id": record["id"],
-        "name": record["name"].upper(),
-        "age": record["age"],
-        "salary": record["salary"] * 1.10
-    }
+# Extract only name and salary
+extracted_data = [
+    {"name": record["name"], "salary": record["salary"]}
     for record in dataset
 ]
 
-print("Transformed Dataset:")
+print("Extracted Columns (Name & Salary):")
 
-for record in transformed_dataset:
+for record in extracted_data:
     print(record)
