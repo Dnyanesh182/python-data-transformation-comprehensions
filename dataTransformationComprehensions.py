@@ -1,22 +1,15 @@
-# UC7 – Group Data Based on a Key using Dictionary Comprehension
+# UC8 – Convert List Data into Dictionary Mapping
 
 dataset = [
-    {"id": 1, "name": "Alice", "department": "HR", "salary": 50000},
-    {"id": 2, "name": "Bob", "department": "IT", "salary": 60000},
-    {"id": 3, "name": "Charlie", "department": "HR", "salary": 55000},
-    {"id": 4, "name": "David", "department": "IT", "salary": 65000}
+    {"id": 1, "name": "Alice", "age": 25, "salary": 50000},
+    {"id": 2, "name": "Bob", "age": 30, "salary": 60000},
+    {"id": 3, "name": "Charlie", "age": 28, "salary": 55000}
 ]
 
-# Get unique departments
-departments = {record["department"] for record in dataset}
+# Convert list dataset to dictionary mapping by id
+data_mapping = {record["id"]: record for record in dataset}
 
-# Group dataset by department
-grouped_data = {
-    dept: [record for record in dataset if record["department"] == dept]
-    for dept in departments
-}
+print("Dictionary Mapping by ID:")
 
-print("Grouped Data by Department:")
-
-for dept, employees in grouped_data.items():
-    print(dept, ":", employees)
+for key, value in data_mapping.items():
+    print(key, ":", value)
